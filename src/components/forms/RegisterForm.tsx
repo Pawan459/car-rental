@@ -31,12 +31,20 @@ export const RegisterForm = () => {
 			return;
 		}
 
-		register(name, email, password).then(() => {
-			toast({
-				title: 'Account Created!',
-				description: 'You have successfully registered',
+		register(name, email, password)
+			.then(() => {
+				toast({
+					title: 'Account Created!',
+					description: 'You have successfully registered',
+				});
+			})
+			.catch((error) => {
+				toast({
+					title: 'Registration failed',
+					description: error.message,
+					variant: 'destructive',
+				});
 			});
-		});
 	};
 
 	useEffect(() => {

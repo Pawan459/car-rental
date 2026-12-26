@@ -10,6 +10,7 @@ import {
 	CardTitle,
 } from '@/components';
 import { useAuth } from '@/context';
+import { useToast } from '@/hooks';
 import { formatPrice, getBookingStatus, getRentalDays } from '@/lib/utils';
 import { ApiService } from '@/services';
 import { BookingData } from '@/types';
@@ -23,26 +24,39 @@ import { useEffect, useState } from 'react';
 const MyBookings = () => {
 	const [bookings, setBookings] = useState<BookingData[]>([]);
 	const router = useRouter();
-	const { token, isAuthenticated, logout } = useAuth();
+	const [loading, setLoading] = useState(true);
+	const { toast } = useToast();
+	const { token, isLoading, logout } = useAuth();
 
 	useEffect(() => {
-		ApiService.myBookings(token!)
-			.then((response) => {
-				setBookings(response);
-			})
+		if (isLoading) return; // the token has not been read from localStorage yet
+		if (!token) {
+			router.push('/auth/login');
+			return;
+		}
+		ApiService.myBookings(token)
+			.then(setBookings)
 			.catch((error) => {
 				if (error.message === 'Invalid token') {
 					logout();
-					router.push('/auth/login');
+				} else {
+					toast({
+						title: 'Could not load your bookings',
+						description: error.message,
+						variant: 'destructive',
+					});
 				}
-			});
-	}, [logout, router, token]);
+			})
+			.finally(() => setLoading(false));
+	}, [isLoading, logout, router, toast, token]);
 
-	useEffect(() => {
-		if (!isAuthenticated) {
-			router.push('/auth/login');
-		}
-	}, [isAuthenticated, router]);
+	if (loading) {
+		return (
+			<div className="flex-1 flex items-center justify-center py-24">
+				<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+			</div>
+		);
+	}
 
 	return (
 		<div className="flex-1 container mx-auto px-4 py-8">

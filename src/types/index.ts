@@ -39,15 +39,16 @@ export interface BookingInput {
   endDate: string;
   licenseNumber: string;
   licenseExpiry: Date;
-  totalPrice: number;
-  averageDailyPrice: number;
   customerName: string;
   customerEmail: string;
   customerPhone: string;
   customerAddress: string;
 }
 
+// The server sets the price.
 export interface BookingData extends BookingInput {
   id: string;
+  totalPrice: number;
+  averageDailyPrice: number;
   car: Car;
 }

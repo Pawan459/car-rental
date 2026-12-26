@@ -29,12 +29,20 @@ export const LoginForm = () => {
 			return;
 		}
 
-		login(email, password).then(() => {
-			toast({
-				title: 'Success!',
-				description: 'You have successfully logged in',
+		login(email, password)
+			.then(() => {
+				toast({
+					title: 'Success!',
+					description: 'You have successfully logged in',
+				});
+			})
+			.catch((error) => {
+				toast({
+					title: 'Login failed',
+					description: error.message,
+					variant: 'destructive',
+				});
 			});
-		});
 	};
 
 	useEffect(() => {

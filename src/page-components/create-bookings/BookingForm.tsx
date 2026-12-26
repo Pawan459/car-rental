@@ -63,11 +63,13 @@ export const BookingForm = () => {
 
 	const router = useRouter();
 	const { toast } = useToast();
-	const { isAuthenticated, token, logout } = useAuth();
+	const { isAuthenticated, isLoading, token, logout } = useAuth();
 	const { updateBooking } = useBooking();
 
 	const [selectedCar, setSelectedCar] = useState<AvailableCar | null>(null);
-	const [loading, setLoading] = useState(true);
+	const [loading, setLoading] = useState(
+		Boolean(startDateParam && endDateParam)
+	);
 
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -127,8 +129,6 @@ export const BookingForm = () => {
 			endDate: endDateParam,
 			licenseNumber: values.drivingLicenseNumber,
 			licenseExpiry: values.drivingLicenseExpiry,
-			totalPrice: selectedCar.totalPrice,
-			averageDailyPrice: selectedCar.averageDailyPrice,
 			customerName: `${values.firstName} ${values.lastName}`,
 			customerEmail: values.email,
 			customerPhone: values.phone,
@@ -143,11 +143,7 @@ export const BookingForm = () => {
 				});
 
 				// Update booking context
-				updateBooking({
-					...bookingPayload,
-					id: bookedCar.id,
-					car: selectedCar,
-				});
+				updateBooking({ ...bookedCar, car: selectedCar });
 
 				router.push('/bookings/confirmation');
 			})
@@ -155,15 +151,21 @@ export const BookingForm = () => {
 				if (error.message === 'Invalid token') {
 					logout();
 					router.push('/auth/login');
+					return;
 				}
+				toast({
+					title: 'Booking not possible',
+					description: error.message,
+					variant: 'destructive',
+				});
 			});
 	}
 
 	useEffect(() => {
-		if (!isAuthenticated) {
+		if (!isLoading && !isAuthenticated) {
 			router.push('/auth/login');
 		}
-	}, [isAuthenticated, router]);
+	}, [isAuthenticated, isLoading, router]);
 
 	if (loading) {
 		return (
