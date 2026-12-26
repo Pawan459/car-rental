@@ -1,3 +1,4 @@
+import { differenceInCalendarDays } from "date-fns"
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 
@@ -5,15 +6,12 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// Helper function to calculate number of days between two dates
-export const getDaysBetweenDates = (startDate: string, endDate: string): number => {
-  const start = new Date(startDate);
-  const end = new Date(endDate);
-  const diffTime = Math.abs(end.getTime() - start.getTime());
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  return diffDays;
-};
+// The pickup and the return day are both charged, so both count.
+export const getRentalDays = (startDate: string, endDate: string): number =>
+  differenceInCalendarDays(endDate, startDate) + 1;
 
+// Prices arrive as numbers from the car endpoints and as numeric strings from the bookings.
+export const formatPrice = (price: number | string): string => `$${Number(price).toFixed(2)}`;
 
 export function getBookingStatus(startDate: string, endDate: string): string {
   const today = new Date();

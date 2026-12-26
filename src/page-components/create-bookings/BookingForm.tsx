@@ -8,7 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CalendarIcon, User, FileCheck } from 'lucide-react';
 
 import { AvailableCar } from '@/types';
-import { getDaysBetweenDates } from '@/lib/utils';
+import { formatPrice, getRentalDays } from '@/lib/utils';
 import {
 	Button,
 	Calendar,
@@ -395,7 +395,7 @@ export const BookingForm = () => {
 							<div className="flex justify-between">
 								<span className="text-gray-600">Duration:</span>
 								<span>
-									{getDaysBetweenDates(startDateParam, endDateParam)} days
+									{getRentalDays(startDateParam, endDateParam)} days
 								</span>
 							</div>
 						</div>
@@ -404,7 +404,7 @@ export const BookingForm = () => {
 							<div className="flex justify-between items-center font-semibold">
 								<span>Total Price:</span>
 								<span className="text-xl text-blue-600">
-									${selectedCar.totalPrice}
+									{formatPrice(selectedCar.totalPrice)}
 								</span>
 							</div>
 						</div>

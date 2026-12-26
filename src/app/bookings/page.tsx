@@ -6,12 +6,11 @@ import {
 	Card,
 	CardContent,
 	CardDescription,
-	CardFooter,
 	CardHeader,
 	CardTitle,
 } from '@/components';
 import { useAuth } from '@/context';
-import { getBookingStatus, getDaysBetweenDates } from '@/lib/utils';
+import { formatPrice, getBookingStatus, getRentalDays } from '@/lib/utils';
 import { ApiService } from '@/services';
 import { BookingData } from '@/types';
 import { format } from 'date-fns';
@@ -78,8 +77,8 @@ const MyBookings = () => {
 								<Image
 									src={getImageMapper(booking.car)}
 									alt={booking.car.model}
-									width={300}
-									height={200}
+									width={600}
+									height={400}
 									className="w-full h-full object-cover"
 								/>
 								<div className="absolute top-2 right-2 bg-white px-3 py-1 rounded-full text-sm font-medium">
@@ -88,10 +87,8 @@ const MyBookings = () => {
 							</div>
 
 							<CardHeader>
-								<CardTitle>{booking.car.model}</CardTitle>
-								<CardDescription>
-									{booking.car.model} • {5} seats
-								</CardDescription>
+								<CardTitle>{booking.car.brand}</CardTitle>
+								<CardDescription>{booking.car.model}</CardDescription>
 							</CardHeader>
 
 							<CardContent>
@@ -106,30 +103,17 @@ const MyBookings = () => {
 									<div className="flex items-center text-sm">
 										<Clock className="h-4 w-4 mr-2 text-gray-500" />
 										<span>
-											{getDaysBetweenDates(booking.startDate, booking.endDate)}{' '}
+											{getRentalDays(booking.startDate, booking.endDate)}{' '}
 											days
 										</span>
 									</div>
 									<div className="flex items-center text-sm">
 										<CreditCard className="h-4 w-4 mr-2 text-gray-500" />
-										<span>Total price: ${booking.totalPrice}</span>
+										<span>Total price: {formatPrice(booking.totalPrice)}</span>
 									</div>
 								</div>
 							</CardContent>
 
-							<CardFooter className="border-t bg-gray-50 px-6 py-4">
-								<div className="flex gap-3 w-full">
-									{getBookingStatus(booking.startDate, booking.endDate) ===
-										'upcoming' && (
-										<Button variant="destructive" className="w-full">
-											Cancel
-										</Button>
-									)}
-									<Button className="w-full" variant="outline">
-										View Details
-									</Button>
-								</div>
-							</CardFooter>
 						</Card>
 					))}
 				</div>

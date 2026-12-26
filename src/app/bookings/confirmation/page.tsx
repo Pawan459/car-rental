@@ -6,6 +6,7 @@ import { CheckCircle, Calendar, Car, Clock } from 'lucide-react';
 import { Button } from '@/components';
 import { useRouter } from 'next/navigation';
 import { useBooking } from '@/context';
+import { formatPrice, getRentalDays } from '@/lib/utils';
 
 const BookingConfirmation = () => {
 	const router = useRouter();
@@ -61,10 +62,9 @@ const BookingConfirmation = () => {
 										<div>
 											<p className="text-sm text-gray-500">Duration</p>
 											<p className="font-medium">
-												{Math.ceil(
-													(new Date(bookingDetails.endDate).getTime() -
-														new Date(bookingDetails.startDate).getTime()) /
-														(1000 * 60 * 60 * 24)
+												{getRentalDays(
+													bookingDetails.startDate,
+													bookingDetails.endDate
 												)}{' '}
 												days
 											</p>
@@ -102,7 +102,7 @@ const BookingConfirmation = () => {
 										<div>
 											<p className="text-sm text-gray-500">Total Amount</p>
 											<p className="font-medium text-lg text-green-600">
-												${bookingDetails.totalPrice}
+												{formatPrice(bookingDetails.totalPrice)}
 											</p>
 										</div>
 									</div>
@@ -124,13 +124,6 @@ const BookingConfirmation = () => {
 							</p>
 						</div>
 
-						<div className="bg-gray-50 p-4 rounded-md mb-6">
-							<p className="text-sm text-gray-600">
-								A confirmation email has been sent to your email address with
-								all the details of your booking.
-							</p>
-						</div>
-
 						<div className="flex flex-col sm:flex-row gap-3 justify-center">
 							<Button
 								className="cursor-pointer"
@@ -140,7 +133,6 @@ const BookingConfirmation = () => {
 								Return to Home
 							</Button>
 
-							{/* This would typically link to a "My Bookings" page in a real app */}
 							<Button className="cursor-pointer" onClick={() => window.print()}>
 								Print Receipt
 							</Button>

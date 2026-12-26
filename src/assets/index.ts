@@ -19,10 +19,10 @@ const CAR_IMAGES: { [brand: string]: { [model: string]: StaticImageData } } = {
     'qashqai': NISSAN_QASHQAI
   },
   'jaguar': {
-    'e-pace': MERCEDES_VITO
+    'e-pace': JAGUAR_E_PACE
   },
   'mercedes': {
-    'vito': JAGUAR_E_PACE
+    'vito': MERCEDES_VITO
   }
 }
 

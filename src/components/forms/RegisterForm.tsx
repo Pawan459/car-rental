@@ -53,7 +53,7 @@ export const RegisterForm = () => {
 						Create an Account
 					</h1>
 					<p className="text-gray-600 mt-2">
-						Join TimeDrive to start booking cars
+						Register to start booking cars
 					</p>
 				</div>
 
@@ -139,32 +139,6 @@ export const RegisterForm = () => {
 								required
 							/>
 						</div>
-					</div>
-
-					<div className="flex items-center">
-						<input
-							id="terms"
-							name="terms"
-							type="checkbox"
-							className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-							required
-						/>
-						<label htmlFor="terms" className="ml-2 block text-sm text-gray-700">
-							I agree to the{' '}
-							<a
-								href="#"
-								className="font-medium text-blue-600 hover:text-blue-500"
-							>
-								Terms of Service
-							</a>{' '}
-							and{' '}
-							<a
-								href="#"
-								className="font-medium text-blue-600 hover:text-blue-500"
-							>
-								Privacy Policy
-							</a>
-						</label>
 					</div>
 
 					<Button
