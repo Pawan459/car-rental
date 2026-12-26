@@ -91,7 +91,7 @@ export const CarListing = () => {
 	return (
 		startDate &&
 		endDate && (
-			<div className="container mx-auto py-8">
+			<div className="container mx-auto px-4 py-8">
 				<h1 className="text-2xl font-bold mb-4">Available Cars</h1>
 				<p className="text-gray-600 mb-4">
 					Showing cars available from {formatDate(startDate)} to{' '}
@@ -112,6 +112,7 @@ export const CarListing = () => {
 									</Label>
 									<Slider
 										id="price-range"
+										className="mt-3"
 										min={0}
 										max={200}
 										step={10}

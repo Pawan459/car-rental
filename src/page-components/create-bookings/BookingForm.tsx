@@ -197,7 +197,7 @@ export const BookingForm = () => {
 	const endDate = new Date(endDateParam as string);
 
 	return (
-		<div className="max-w-4xl mx-auto">
+		<div className="max-w-4xl mx-auto px-4 py-8">
 			<h1 className="text-2xl md:text-3xl font-bold mb-2">
 				Complete Your Booking
 			</h1>
@@ -206,7 +206,7 @@ export const BookingForm = () => {
 			</p>
 
 			<div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-				<div className="col-span-2">
+				<div className="md:col-span-2">
 					<Form {...form}>
 						<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
 							<div className="bg-white p-6 rounded-lg shadow-md space-y-6">
@@ -371,7 +371,7 @@ export const BookingForm = () => {
 					</Form>
 				</div>
 
-				<div className="col-span-1">
+				<div className="md:col-span-1">
 					<div className="bg-white p-6 rounded-lg shadow-md sticky top-24">
 						<h2 className="text-xl font-semibold mb-4">Booking Summary</h2>
 

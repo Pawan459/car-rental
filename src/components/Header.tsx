@@ -21,7 +21,7 @@ export function Header() {
 					</span>
 				</Link>
 
-				<nav className="flex items-center space-x-6">
+				<nav className="flex items-center space-x-4 sm:space-x-6">
 					<Link
 						href="/"
 						className={`flex items-center space-x-1 cursor-pointer ${
@@ -31,7 +31,7 @@ export function Header() {
 						}`}
 					>
 						<Home className="h-5 w-5" />
-						<span>Home</span>
+						<span className="sr-only sm:not-sr-only">Home</span>
 					</Link>
 
 					<Link
@@ -43,35 +43,35 @@ export function Header() {
 						}`}
 					>
 						<Car className="h-5 w-5" />
-						<span>My Bookings</span>
+						<span className="sr-only sm:not-sr-only">My Bookings</span>
 					</Link>
 
 					{!isAuthenticated && (
-						<div className="flex items-center space-x-6">
-							<div className="border-l border-gray-300 h-6 mx-2"></div>
+						<div className="flex items-center space-x-4 sm:space-x-6">
+							<div className="border-l border-gray-300 h-6 sm:mx-2"></div>
 
 							<Link
 								href="/auth/login"
 								className={`flex items-center space-x-1 cursor-pointer ${
-									pathname === '/login'
+									pathname === '/auth/login'
 										? 'text-blue-600 font-medium'
 										: 'text-gray-600 hover:text-blue-600 transition-colors'
 								}`}
 							>
 								<LogIn className="h-5 w-5" />
-								<span>Login</span>
+								<span className="sr-only sm:not-sr-only">Login</span>
 							</Link>
 
 							<Link
 								href="/auth/register"
 								className={`flex items-center space-x-1 cursor-pointer ${
-									pathname === '/register'
+									pathname === '/auth/register'
 										? 'text-blue-600 font-medium'
 										: 'text-gray-600 hover:text-blue-600 transition-colors'
 								}`}
 							>
 								<UserPlus className="h-5 w-5" />
-								<span>Register</span>
+								<span className="sr-only sm:not-sr-only">Register</span>
 							</Link>
 						</div>
 					)}
