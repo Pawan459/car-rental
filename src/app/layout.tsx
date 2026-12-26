@@ -12,7 +12,7 @@ import { PRODUCT_DESCRIPTION, PRODUCT_NAME } from '@/constants';
 import './globals.css'; // Ensure Tailwind is imported here
 
 export const metadata = {
-	title: `Bolttech ${PRODUCT_NAME}`,
+	title: PRODUCT_NAME,
 	description: PRODUCT_DESCRIPTION,
 };
 
@@ -23,9 +23,6 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en">
-			<head>
-				<title>{`Bolttech ${PRODUCT_NAME}`}</title>
-			</head>
 			<body className="min-h-screen flex flex-col bg-gray-50">
 				<TooltipProvider>
 					<Toaster />
