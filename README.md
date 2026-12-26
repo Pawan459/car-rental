@@ -1,96 +1,42 @@
-# Bolttech Carental Frontend
+# car-rental
 
-This is the frontend application for the Bolttech Carental system. It is built with Next.js 15 using the new App Router, Tailwind CSS for styling, and React for interactive UI components. The frontend communicates with a separate Express backend via RESTful APIs for user authentication, car search, and booking management.
+The website of a small car rental: pick your dates, see only the cars that are free on them with the full price, book one. Next.js 15, React 19 and Tailwind, on top of [car-rental-backend](https://github.com/Pawan459/car-rental-backend).
 
-## Features
+<picture>
+  <source media="(max-width: 800px)" srcset="docs/list-phone.jpg">
+  <img alt="The list for 10 to 14 July: five cars, each with its price for the five days and for one day, and a Book Now button. The Jaguar costs 602.70 dollars." src="docs/list.jpg" width="100%">
+</picture>
 
-- **User Authentication:**  
-  Users can sign up and log in. JWT tokens are used to secure API calls.
-- **Car Search:**  
-  Users can search for available cars by specifying start and end dates.
-- **Booking Management:**  
-  Authenticated users can view their bookings and create new bookings.
-- **Responsive UI:**  
-  Styled with Tailwind CSS for a clean, modern look.
-- **Component-based Architecture:**  
-  Reusable components are built as interactive islands for optimal performance.
+The running app. Only one Jaguar is in stock. Once it is booked, it is gone from this list for these dates.
 
-## Prerequisites
+<details>
+<summary>The booking form</summary>
 
-- Node.js (v20 or later)
-- pnpm or yarn
-- A running backend API (see the backend README for setup instructions)
+<img alt="The booking form: personal details, driving licence, and beside them the Jaguar, the dates, five days and the total of 602.70 dollars." src="docs/booking.jpg" width="100%">
 
-## Setup
+</details>
 
-1. **Clone and Install Dependencies:**
+## Why it is built so
 
-   ```bash
-   cd frontend
-   pnpm install
-   # or using yarn:
-   # yarn install
-   ```
+| Decision | Reason |
+| --- | --- |
+| The dates live in the address (`?start=…&end=…`) | A list can be shared, reloaded and reached with the back button |
+| The page never calculates a price | It shows what the server sent, and the server calculates again when it books. A changed request cannot make a car cheaper |
+| Every call goes through one [ApiService](src/services/APiService.ts) | One place knows the address, the token and how errors read |
+| Forms are checked with [zod](https://zod.dev) before they are sent | The licence has to be valid for the whole trip, and the form says so before the server has to |
 
-2. **Configure Environment Variables:**
+## Run it
 
-   Create a `.env.local` file in the frontend root with, for example:
+Start the [backend](https://github.com/Pawan459/car-rental-backend) first. It listens on port 8000.
 
-   ```
-   NEXT_PUBLIC_API_URL=http://localhost:5000
-   ```
+```bash
+cp env.example.local .env.local
+pnpm install
+pnpm dev        # http://localhost:3000
+```
 
-   This variable is used to direct API calls to your backend server.
+Sign in with the test user of the backend's sample data, or register.
 
-3. **Run the Development Server:**
+**Known limit:** the sign-in token lies in `localStorage`. For a real shop it belongs in an HTTP-only cookie.
 
-   ```bash
-   pnpm run dev
-   # or using yarn:
-   # yarn dev
-   ```
-
-   The application will run at [http://localhost:3000](http://localhost:3000).
-
-4. **Build for Production:**
-
-   Build and start the application with:
-
-   ```bash
-   pnpm run build
-   pnpm start
-   ```
-
-## API Communication
-
-The frontend uses a central API service class to make calls to the backend. Examples of available API calls include:
-
-- **Login:** POST request to `/api/auth/login` with email and password.
-- **Register:** POST request to `/api/auth/register` with email, name, and password.
-- **Get a Car by ID:** GET request to `/api/cars/<carId>`.
-- **My Bookings:** GET request to `/api/bookings` (with JWT in the header).
-- **Book a Car:** POST request to `/api/bookings` with booking details (with JWT in the header).
-- **Available Cars:** GET request to `/api/cars` with `startDate` and `endDate` as query parameters.
-
-All API calls use the base URL specified in the `NEXT_PUBLIC_API_URL` environment variable.
-
-## Frontend UI Overview
-
-- **Global Layout:**  
-  The application uses a common layout that includes a header and footer for navigation.
-- **Authentication Pages:**  
-  Separate sign-in and registration pages that use reusable form components.
-- **Car Search Page:**  
-  The home page offers a car search form (an interactive client component) along with a list of available cars.
-- **Booking Pages:**  
-  - A page to display the logged-in user’s bookings.
-  - A page to create a new booking through an interactive form.
-
-## Additional Notes
-
-- Tailwind CSS is used for styling; all global styles are defined in `globals.css`.
-- The application adheres to an islands architecture, separating interactive client components from static server-rendered content.
-- For improved security, consider using HTTP-only cookies rather than localStorage for storing JWT tokens in production.
-- Ensure the backend API is running and reachable from the frontend based on your configured `NEXT_PUBLIC_API_URL`.
-
-Happy Coding!
+Written by [Pawan Yadav](https://github.com/Pawan459).
